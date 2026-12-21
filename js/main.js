@@ -555,10 +555,15 @@
 
     // split big titles into words that rise into place
     $$(".head__title, .proof__title, .contact__title").forEach((t) => {
-      const words = t.textContent.trim().split(/\s+/);
-      t.setAttribute("aria-label", t.textContent.trim());
+      // keep <span class="hl"> phrases coloured after splitting into words
+      const words = [];
+      t.childNodes.forEach((n) => {
+        const hl = n.nodeType === 1 && n.classList.contains("hl");
+        n.textContent.split(/\s+/).filter(Boolean).forEach((w) => words.push({ w, hl }));
+      });
+      t.setAttribute("aria-label", t.textContent.trim().replace(/\s+/g, " "));
       t.innerHTML = words
-        .map((w, i) => `<span class="w" aria-hidden="true"><span class="w__in" style="--i:${i}">${esc(w)}</span></span>`)
+        .map(({ w, hl }, i) => `<span class="w" aria-hidden="true"><span class="w__in${hl ? " hl" : ""}" style="--i:${i}">${esc(w)}</span></span>`)
         .join(" ");
       t.classList.add("split");
     });
