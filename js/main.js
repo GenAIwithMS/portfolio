@@ -7,6 +7,7 @@
 
   const PROJECTS = window.PROJECTS || [];
   const TOTAL = PROJECTS.length;
+  const WORK = PROJECTS.filter((p) => !p.product); // Ragora has its own section
   const MAIL = "muhammadsiddiq.code@gmail.com";
   const HOME_TITLE = document.title;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -64,7 +65,7 @@
   }
 
   /* ---------- 01 work: featured cards ---------- */
-  $("#cards").innerHTML = PROJECTS.slice(0, 4)
+  $("#cards").innerHTML = WORK.slice(0, 4)
     .map(
       (p, i) => `
     <article class="card tone-dark">
@@ -121,9 +122,9 @@
   if (workWrap) workWrap.appendChild(agentIndex);
 
   /* ---------- 01 work: more case studies — drag / swipe / button slider ---------- */
-  if (TOTAL > 4) {
+  if (WORK.length > 4) {
     const track = $("#moreList");
-    track.innerHTML = PROJECTS.slice(4)
+    track.innerHTML = WORK.slice(4)
       .map(
         (p, k) => `
       <li class="slide">
@@ -189,6 +190,57 @@
     });
     track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
   }
+
+
+  /* ---------- Ragora films: two tabs, click to play with sound ---------- */
+  const films = $$("#film video");
+  function pauseFilms() { films.forEach((v) => { if (!v.paused) v.pause(); }); }
+  (function filmPlayer() {
+    const box = $("#film");
+    if (!box) return;
+    const tabs = $$(".film__tab", box);
+    const panes = $$(".film__pane", box);
+    function select(i, focus) {
+      pauseFilms();
+      tabs.forEach((t, k) => {
+        const on = k === i;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        panes[k].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        select((i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length, true);
+      });
+    });
+    panes.forEach((pane) => {
+      const v = $("video", pane);
+      const play = $(".film__play", pane);
+      const screen = $(".film__screen", pane);
+      play.addEventListener("click", () => {
+        v.controls = true;
+        screen.classList.add("is-playing");
+        const r = v.play();
+        if (r && r.catch) r.catch(() => {});
+        v.focus({ preventScroll: true });
+      });
+      v.addEventListener("ended", () => {
+        screen.classList.remove("is-playing");
+        v.controls = false;
+        v.currentTime = 0;
+        play.focus({ preventScroll: true });
+      });
+    });
+    // stop playing once the film scrolls out of view
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((en) => en.forEach((x) => { if (!x.isIntersecting) pauseFilms(); }), { threshold: 0.15 }).observe(box);
+    }
+  })();
 
   /* ---------- case study sheet ---------- */
   const sheet = $("#sheet");
@@ -319,7 +371,11 @@
     }
     current = idx;
     content.innerHTML = caseHTML(p, idx);
-    $("#sheetNum").textContent = pad(idx + 1);
+    const w = WORK.indexOf(p);
+    $("#sheetCount").innerHTML = p.product
+      ? '<span class="sheet__num">Founder</span> · My product'
+      : 'Case study <span class="sheet__num">' + pad(w + 1) + "</span> / " + pad(WORK.length);
+    pauseFilms();
     panel.scrollTop = 0;
     progress.style.transform = "scaleX(0)";
     document.title = p.name + " — Muhammad Siddiq";
@@ -513,6 +569,9 @@
       [".eyebrow", 0],
       [".head__lead, .proof__lead, .contact__lead", 0],
       [".card", 90],
+      [".film", 0],
+      [".pillar", 90],
+      [".product__meta, .product__tagline, .product__cta", 0],
       [".slide", 80],
       [".kit", 60],
       [".cred", 60],
