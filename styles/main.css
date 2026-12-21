@@ -77,10 +77,6 @@
   --film-text-2: rgba(255, 255, 255, 0.74);
   --film-fade: rgba(0, 0, 0, 0.62);
 
-  /* coloured text: highlighted phrases and key figures */
-  --hl: var(--accent);
-  --hl-on-deep: #9ED9BB;
-
   /* type */
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -1518,7 +1514,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
   background: var(--bg);
   color: var(--ink);
 }
-.tone-dark { --hl: var(--accent-ink); }
 .tone-dark a:focus-visible, .tone-dark button:focus-visible { outline-color: var(--ink); }
 .tone-dark .process__marker--end { background: var(--accent); color: var(--white); border-color: var(--accent); }
 
@@ -1857,12 +1852,3 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
   .product__cta .btn { flex: 1 1 auto; }
 }
 @media print { .film { display: none; } }
-
-
-/* ---------- coloured text ---------- */
-.hl { color: var(--hl); }
-.contact__band .hl { color: var(--hl-on-deep); }
-.eyebrow__num, .stat__idx, .pillar__num, .kit__num, .card__num, .tl__dates { color: var(--hl); }
-.hero__intro strong { color: var(--hl); }
-.stat__value { color: var(--hl); }
-.cs__label b, .cs__step-num { color: var(--hl); }
