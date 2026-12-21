@@ -1,11 +1,15 @@
 # Muhammad Siddiq — Generative AI Engineer
 
-> Generative AI engineer based in Lahore, Pakistan (GMT+5). Builds production RAG systems, AI agents, and WhatsApp & voice automation with LangGraph, LangChain, and FastAPI. Ten case studies document the problem, the plan, and the outcome for each project. Open to new projects.
+> Generative AI engineer based in Lahore, Pakistan (GMT+5). Builds production RAG systems, AI agents, and WhatsApp & voice automation with LangGraph, LangChain, and FastAPI. Founder of Ragora, a SaaS for evaluated website chatbots. Ten case studies document the problem, the plan, and the outcome for each project. Open to new projects.
 
 ## Pages
 
 - [Home](https://www.muhammadsiddiq.dev/): Portfolio homepage — case studies, approach, experience, skills, contact
 - [Curriculum vitae (PDF)](https://www.muhammadsiddiq.dev/Muhammad-Siddiq.pdf): Downloadable CV
+
+## Product: Ragora (founder)
+
+- [Ragora](https://www.muhammadsiddiq.dev/#work/ragora): Muhammad founded and built Ragora (https://ragora.eu.cc), a SaaS platform that runs every business's chatbot on one platform, so businesses and agencies don't need developers to build, deploy and test each chatbot in code. Its chatbots answer only from a business's own documents, are tested with DeepEval and an independent AI judge before they go live, and hand the chat to a person when they can't help. Multi-tenant (one backend, many isolated chatbots), live vs candidate settings with a pass/review/fail regression gate, Messenger and Instagram channels, chat API, lead capture, a health view that shows which chatbots have problems and why, and a white-label partner programme for agencies. Stack: FastAPI, PostgreSQL, ChromaDB, DeepEval, React, Astro.
 
 ## Case studies
 

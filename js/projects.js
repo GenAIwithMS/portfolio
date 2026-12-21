@@ -7,8 +7,70 @@
    - `**text**` renders as bold.
    - In `flow`, prefix a node with * to highlight it as the key step.
    - Only state outcomes that are true. No invented numbers.
+   - `product: true` marks Muhammad's own product (Ragora). It has its own
+     section on the page and is left out of the Work cards and slider, but
+     its case study still opens in the same panel at #work/<slug>.
    ===================================================================== */
 window.PROJECTS = [
+  {
+    slug: "ragora",
+    product: true,
+    problemShort: "Every business chatbot needed its own build, deployment and developer team.",
+    resultShort: "One platform where every chatbot is set up, tested and monitored from a dashboard, with no code.",
+    name: "Ragora",
+    category: "SaaS · Multi-tenant RAG · Evaluation",
+    tags: ["RAG", "Full-stack"],
+    role: "Founder: product, design & full build",
+    type: "My own SaaS product",
+    audience: "Businesses with repeat customer questions, and agencies that resell chatbots",
+    built: "a SaaS platform for website chatbots that answer from a business's own documents and are tested before launch.",
+    summary:
+      "Ragora is the SaaS product I founded and built. It gives a business a website chatbot that answers only from its own documents, is checked by an independent AI judge before it goes live, and hands the chat to a person when it can't help. Agencies can resell it under their own name.",
+    links: [
+      { label: "Live site", url: "https://ragora.eu.cc" },
+      { label: "Ragora for agencies", url: "https://ragora.eu.cc/agencies/" },
+    ],
+    problem: {
+      title: "A reliable chatbot meant hiring a software team, for every single bot.",
+      body: [
+        "For a business, a chatbot that answers correctly from its own documents is not a weekend job. It has to be built, deployed, and tested, and those tests run through code. That needs developers and a proper software team to manage it, which is costly. A business with two or three brands or websites has to deploy and maintain each chatbot separately.",
+        "Agencies have the same problem, multiplied by every client. Each client's chatbot is a separate deployment, and when one starts giving poor answers, someone has to dig through it by hand to work out what is wrong.",
+      ],
+    },
+    plan: {
+      title: "One platform, many chatbots. A new chatbot is a database row, not a deployment.",
+      body: [
+        "I built Ragora as a multi-tenant platform: one backend serves every chatbot, and everything a developer would normally change in code, from the bot's identity to its retrieval settings and its tests, is a setting in a dashboard.",
+      ],
+      steps: [
+        "**Isolated by design:** each client has its own knowledge base in its own vector index, its own bot identity and its own settings. The client is always resolved from its key, never from the request, and every database query filters by client.",
+        "**Testing without code:** golden datasets are uploaded or generated from the knowledge base, and a test run starts from the dashboard. DeepEval and an independent AI judge check quality and safety, from faithfulness and relevancy to scope, leakage and toxicity.",
+        "**Problems found for you:** a health view shows which chatbots have issues and why, such as a failing safety check, slow replies, too many unanswered questions or a missing knowledge base, so nobody has to hunt for them by hand.",
+        "**Tuning without touching production:** every chatbot has live and candidate settings. A candidate runs the same tests, is compared with a baseline for a pass, review or fail verdict, and only then is promoted. Every change can be rolled back.",
+        "**Honest when it doesn't know:** if nothing in the documents matches, the bot says so, gives the business's contact details and offers a hand-over to a person, who replies in the same chat.",
+        "**Built to be sold:** lead capture, support tickets, a choice of chat widget designs, and a partner programme with white-label branding and a partner dashboard.",
+        "**Beyond the website:** a public chat API, Facebook Messenger and Instagram on the same knowledge base, and replies in the visitor's own language from English documents.",
+        "**Not tied to one AI company:** providers such as OpenAI, Anthropic and OpenRouter are managed from the admin panel, with a model per chatbot and token usage and cost shown in the admin panel.",
+      ],
+    },
+    flow: ["Business documents or website", "Per-client vector index", "*Evaluated before launch", "Widget · Messenger · Instagram · API", "Grounded answer, or hand-over to a person", "Dashboard: chats, leads, health"],
+    stack: ["Python", "FastAPI", "PostgreSQL", "ChromaDB", "Cross-encoder reranker", "DeepEval", "OpenAI · Anthropic · OpenRouter", "React", "Vite", "Tailwind CSS", "Astro", "Meta Messenger & Instagram", "Cloudflare Access"],
+    outcome: {
+      title: "Live at ragora.eu.cc, and running the assistant on this site.",
+      body: [
+        "Ragora is live and taking demo requests from businesses and agencies. The chat assistant in the corner of this page runs on Ragora.",
+      ],
+      points: [
+        "A business gets a free demo chatbot built from its own website, with its test report, before paying anything.",
+        "Going live is one line of code on the client's website.",
+        "Clients see what visitors ask and which questions went unanswered; a health view shows me which chatbots need attention.",
+        "Agencies resell chatbots under their own name and support their own clients.",
+        "Next on the roadmap: WhatsApp.",
+      ],
+    },
+    value: "Want a reliable chatbot without hiring a software team, or running many of them for your clients? Ragora does the building, testing and monitoring for you. Need something bespoke? The same engineering is available as a project.",
+  },
+
   {
     slug: "clinic-whatsapp-agent",
     problemShort: "A doctor's WhatsApp was flooded with bookings, questions and emergencies.",
@@ -140,7 +202,6 @@ window.PROJECTS = [
     problemShort: "Hiring, sales and follow-up chats all landed on one WhatsApp number.",
     resultShort: "One assistant sorts them, screens candidates and emails HR a finished summary.",
     name: "StackMinds Recruiting Agent",
-    status: "In progress",
     category: "Multi-agent · RAG · WhatsApp · Evaluation",
     tags: ["Agents", "RAG", "WhatsApp"],
     role: "Design & build",
